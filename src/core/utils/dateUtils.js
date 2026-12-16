@@ -3,14 +3,20 @@
  */
 
 import { TIPOS_DIA, NOMBRES_MESES } from '../constants.js';
+import { esFeriadoNacionalChile } from './feriadosChile.js';
 
 /**
- * Determina el tipo de día laboral según la fecha
+ * Determina el tipo de día laboral según la fecha.
+ * Los feriados nacionales de Chile se consideran Domingo/Festivo.
  *
  * @param {Date} date - Fecha a evaluar
  * @returns {string} 'normal' | 'sabado' | 'domingoFestivo'
  */
 export function getDayTypeFromDate(date) {
+    if (esFeriadoNacionalChile(date)) {
+        return TIPOS_DIA.DOMINGO_FESTIVO;
+    }
+
     const dayOfWeek = date.getDay(); // 0=Dom, 1=Lun, ..., 6=Sáb
 
     if (dayOfWeek === 6) { // Sábado

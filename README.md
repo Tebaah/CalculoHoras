@@ -22,7 +22,7 @@ Esta herramienta automatiza todos estos cálculos, evitando errores manuales y e
 ### 🧾 Cálculo de Servicios
 - Cálculo de un servicio de **uno o varios días** en una sola página.
 - Ingreso de jornada para cada día; los días sin hora de inicio y término no se incluyen en el cálculo.
-- Cada día se categoriza automáticamente según su fecha (Normal, Sábado, Domingo/Festivo).
+- Cada día se categoriza automáticamente según su fecha (Normal, Sábado, Domingo/Festivo; los feriados nacionales de Chile se detectan automáticamente).
 - Ingreso de hora de inicio y término (con soporte para jornadas que cruzan medianoche).
 - **Repetición de horario**: una vez ingresados los tres datos de un día (hora de inicio, hora de término y colación), un modal pregunta si se desea repetir el mismo horario en el día siguiente; la consulta se repite día a día hasta responder que no.
 - Valor hora seleccionable entre valores configurables desde Configuración o personalizado.
@@ -187,6 +187,18 @@ Esta herramienta automatiza todos estos cálculos, evitando errores manuales y e
 | Domingo / Festivo | Todo el día       | Todo el día         |
 
 > El sábado mantiene el recargo del servicio desde las 13:00, pero las horas dobles del operador son todo el día (igual que domingo/festivo).
+
+### Feriados (Chile)
+
+Los feriados nacionales de Chile se detectan automáticamente al ingresar la fecha y se calculan como **Domingo/Festivo**. Se consideran:
+
+- Fechas fijas: 1 de enero, 1 y 21 de mayo, 16 de julio, 15 de agosto, 18 y 19 de septiembre, 1 de noviembre, 8 y 25 de diciembre.
+- Semana Santa: Viernes Santo y Sábado Santo.
+- Feriados trasladables: San Pedro y San Pablo (29 de junio), Encuentro de Dos Mundos (12 de octubre) y Día Nacional de las Iglesias Evangélicas (31 de octubre).
+- Día Nacional de los Pueblos Indígenas (solsticio de invierno).
+- Feriados adicionales de Año Nuevo y Fiestas Patrias (Ley 20.983 y artículo 35 ter del Código del Trabajo).
+
+No incluye feriados regionales, comunales ni electorales.
 
 ## 📸 Capturas de Pantalla
 
