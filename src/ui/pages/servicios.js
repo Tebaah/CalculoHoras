@@ -20,6 +20,7 @@ import {
     formatDate,
     DAY_ID_TO_NAME,
 } from '../../core/utils/dateUtils.js';
+import { getFeriadoChile } from '../../core/utils/feriadosChile.js';
 import { TIPOS_DIA, VALOR_HORA_PERSONALIZADO } from '../../core/constants.js';
 import { saveRecord } from '../../store/storageManager.js';
 
@@ -64,6 +65,8 @@ function updateRowDayType(row, date) {
     row.dataset.tipo = dayType;
 
     const dayTag = row.querySelector('.day-tag');
+    const feriado = getFeriadoChile(date);
+
     if (dayType === TIPOS_DIA.NORMAL) {
         dayTag.textContent = 'Normal';
         dayTag.className = 'day-tag';
@@ -74,6 +77,8 @@ function updateRowDayType(row, date) {
         dayTag.textContent = 'Festivo';
         dayTag.className = 'day-tag domingo';
     }
+
+    dayTag.title = feriado || '';
 }
 
 /**

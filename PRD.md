@@ -43,7 +43,7 @@ Cálculo de un servicio de uno o varios días. Un servicio de un día equivale a
 
 **Por día (7 filas, Lun-Dom):**
 - Fecha (al cambiar la primera se auto-rellenan las demás)
-- Tipo de día (auto-detectado: Normal / Sábado / Domingo-Festivo)
+- Tipo de día (auto-detectado: Normal / Sábado / Domingo-Festivo, incluidos los feriados nacionales de Chile)
 - Hora inicio / Hora término (HH:MM)
 - Colación (0, 15, 30, 45, 60 min) y tramo (Sin recargo / Con recargo)
 
@@ -126,6 +126,20 @@ Usado para tracking interno del personal.
 
 > El recargo del servicio del sábado mantiene el corte de las 13:00; solo cambian las horas dobles del operador.
 
+### 3.2.1 Feriados nacionales de Chile
+
+La fecha de cada jornada se evalúa contra el calendario de feriados nacionales de Chile. Si la fecha es feriado, el tipo de día se determina como `domingoFestivo` y se aplican sus reglas.
+
+Incluye:
+
+- Fechas fijas: 1 de enero, 1 y 21 de mayo, 16 de julio, 15 de agosto, 18 y 19 de septiembre, 1 de noviembre, 8 y 25 de diciembre.
+- Semana Santa: Viernes Santo y Sábado Santo.
+- Feriados trasladables: San Pedro y San Pablo (Ley 19.668), Encuentro de Dos Mundos (Ley 19.668) y Día Nacional de las Iglesias Evangélicas y Protestantes (Ley 20.299).
+- Día Nacional de los Pueblos Indígenas (solsticio de invierno, Ley 21.357).
+- Feriados adicionales de Año Nuevo y Fiestas Patrias (Ley 20.983 y artículo 35 ter del Código del Trabajo).
+
+No incluye feriados regionales, comunales ni electorales.
+
 ### 3.3 Algoritmo de cálculo de servicio
 
 1. **Calcular minutos base por tipo de día:** intersección del rango [hora inicio, hora término] con los rangos sin/con recargo del tipo de día.
@@ -171,7 +185,7 @@ src/
 │   ├── constants.js
 │   ├── entities/       # Entidad WorkDay
 │   ├── use-cases/      # calculatePeriod, calculateService, calculateOperator, calculateDay
-│   └── utils/          # timeUtils, dateUtils, formatUtils, hoursUtils
+│   └── utils/          # timeUtils, dateUtils, feriadosChile, formatUtils, hoursUtils
 ├── store/          # Estado global + persistencia
 │   ├── store.js         # Singleton Observer pattern
 │   ├── actions/         # calculatorActions
@@ -406,7 +420,7 @@ Sistema de cascada en `css/main.css` con orden de importación:
 - La edición de servicios y estados de pago desde el historial puede tener limitaciones (no se regeneran cálculos automáticamente)
 - Sin autenticación ni multi-usuario
 - Sin soporte offline explícito (depende del almacenamiento local del navegador)
-- Los festivos deben ser seleccionados manualmente como "Domingo/Festivo" (no hay integración con calendario de feriados)
+- Solo se detectan feriados nacionales de Chile; los feriados regionales, comunales y electorales no se incluyen
 
 ---
 
